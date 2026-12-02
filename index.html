@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghostchi — Your Tamagotchi Died in 1997. It Came Back.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="ghostchi-logic.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <h1 class="title">Ghostchi</h1>
+      <p class="tagline">Your Tamagotchi died in 1997. It came back.</p>
+    </header>
+
+    <main class="device" aria-label="Ghostchi handheld pet">
+      <div class="device-top-bar" aria-hidden="true">
+        <span class="power-led"></span>
+        <span class="device-model">GHOSTCHI-97</span>
+        <span class="speaker-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </div>
+
+      <section class="screen-bezel" aria-label="Ghostchi display">
+        <div class="screen">
+          <p id="whisper" class="whisper">~ boo ~</p>
+
+          <div class="pet-stage">
+            <div class="ghost-float">
+              <svg
+                id="ghost-svg"
+                class="ghost-svg"
+                viewBox="0 0 16 16"
+                width="160"
+                height="160"
+                shape-rendering="crispEdges"
+                data-face="happy"
+                role="img"
+                aria-label="Ghostchi pixel-art ghost pet"
+              >
+                <g class="ghost-body">
+                  <rect x="6" y="1" width="4" height="1" class="ghost-fill" />
+                  <rect x="4" y="2" width="8" height="1" class="ghost-fill" />
+                  <rect x="3" y="3" width="10" height="1" class="ghost-fill" />
+                  <rect x="2" y="4" width="12" height="8" class="ghost-fill" />
+                  <rect x="2" y="12" width="3" height="1" class="ghost-fill" />
+                  <rect x="6" y="12" width="4" height="1" class="ghost-fill" />
+                  <rect x="11" y="12" width="3" height="1" class="ghost-fill" />
+                  <rect x="2" y="13" width="2" height="1" class="ghost-fill" />
+                  <rect x="7" y="13" width="2" height="1" class="ghost-fill" />
+                  <rect x="12" y="13" width="2" height="1" class="ghost-fill" />
+
+                  <rect x="6" y="1" width="2" height="1" class="ghost-highlight" />
+                  <rect x="4" y="2" width="2" height="1" class="ghost-highlight" />
+                  <rect x="3" y="3" width="1" height="2" class="ghost-highlight" />
+                  <rect x="2" y="5" width="1" height="3" class="ghost-highlight" />
+
+                  <rect x="12" y="3" width="1" height="1" class="ghost-shade" />
+                  <rect x="13" y="4" width="1" height="9" class="ghost-shade" />
+                  <rect x="12" y="12" width="1" height="2" class="ghost-shade" />
+                  <rect x="9" y="12" width="1" height="1" class="ghost-shade" />
+                  <rect x="8" y="13" width="1" height="1" class="ghost-shade" />
+                  <rect x="3" y="13" width="1" height="1" class="ghost-shade" />
+                </g>
+
+                <g id="face-happy" class="ghost-face">
+                  <g class="ghost-eyes ghost-eyes-blink">
+                    <rect x="4" y="6" width="2" height="2" fill="#171226" />
+                    <rect x="4" y="6" width="1" height="1" fill="#ffffff" />
+                    <rect x="10" y="6" width="2" height="2" fill="#171226" />
+                    <rect x="10" y="6" width="1" height="1" fill="#ffffff" />
+                  </g>
+                  <g class="ghost-mouth">
+                    <rect x="3" y="8" width="1" height="1" fill="#f3a6b1" />
+                    <rect x="12" y="8" width="1" height="1" fill="#f3a6b1" />
+                    <rect x="6" y="9" width="1" height="1" fill="#171226" />
+                    <rect x="7" y="10" width="2" height="1" fill="#171226" />
+                    <rect x="9" y="9" width="1" height="1" fill="#171226" />
+                  </g>
+                </g>
+
+                <g id="face-hungry" class="ghost-face">
+                  <g class="ghost-eyes ghost-eyes-blink">
+                    <rect x="4" y="6" width="2" height="2" fill="#171226" />
+                    <rect x="5" y="6" width="1" height="1" fill="#ffffff" />
+                    <rect x="10" y="6" width="2" height="2" fill="#171226" />
+                    <rect x="10" y="6" width="1" height="1" fill="#ffffff" />
+                  </g>
+                  <g class="ghost-mouth">
+                    <rect x="7" y="9" width="2" height="2" fill="#171226" />
+                    <rect x="7" y="10" width="1" height="1" fill="#e06c75" />
+                    <rect x="9" y="11" width="1" height="1" fill="#7dd3fc" />
+                  </g>
+                </g>
+
+                <g id="face-sad" class="ghost-face">
+                  <g class="ghost-eyes ghost-eyes-blink">
+                    <rect x="5" y="6" width="1" height="2" fill="#171226" />
+                    <rect x="4" y="7" width="1" height="1" fill="#171226" />
+                    <rect x="10" y="6" width="1" height="2" fill="#171226" />
+                    <rect x="11" y="7" width="1" height="1" fill="#171226" />
+                  </g>
+                  <g class="ghost-mouth">
+                    <rect x="4" y="8" width="1" height="1" fill="#60a5fa" />
+                    <rect x="6" y="10" width="1" height="1" fill="#171226" />
+                    <rect x="7" y="9" width="2" height="1" fill="#171226" />
+                    <rect x="9" y="10" width="1" height="1" fill="#171226" />
+                  </g>
+                </g>
+
+                <g id="face-sleepy" class="ghost-face">
+                  <g class="ghost-eyes ghost-eyes-blink">
+                    <rect x="4" y="6" width="2" height="1" fill="#9ea8cc" />
+                    <rect x="10" y="6" width="2" height="1" fill="#9ea8cc" />
+                    <rect x="4" y="7" width="2" height="1" fill="#171226" />
+                    <rect x="10" y="7" width="2" height="1" fill="#171226" />
+                  </g>
+                  <g class="ghost-mouth">
+                    <rect x="7" y="9" width="2" height="2" fill="#171226" />
+                  </g>
+                </g>
+
+                <g id="face-asleep" class="ghost-face">
+                  <g class="ghost-eyes">
+                    <rect x="3" y="7" width="1" height="1" fill="#171226" />
+                    <rect x="4" y="8" width="1" height="1" fill="#171226" />
+                    <rect x="5" y="7" width="1" height="1" fill="#171226" />
+                    <rect x="10" y="7" width="1" height="1" fill="#171226" />
+                    <rect x="11" y="8" width="1" height="1" fill="#171226" />
+                    <rect x="12" y="7" width="1" height="1" fill="#171226" />
+                  </g>
+                  <g class="ghost-mouth">
+                    <rect x="7" y="9" width="2" height="1" fill="#171226" />
+                  </g>
+                </g>
+
+                <g id="face-haunting" class="ghost-face">
+                  <g class="ghost-eyes ghost-eyes-blink">
+                    <rect x="4" y="6" width="2" height="3" fill="#120b24" />
+                    <rect x="5" y="7" width="1" height="1" fill="#d8b4fe" />
+                    <rect x="10" y="6" width="2" height="3" fill="#120b24" />
+                    <rect x="10" y="7" width="1" height="1" fill="#d8b4fe" />
+                  </g>
+                  <g class="ghost-mouth">
+                    <rect x="6" y="10" width="1" height="1" fill="#120b24" />
+                    <rect x="7" y="9" width="2" height="1" fill="#120b24" />
+                    <rect x="9" y="10" width="1" height="1" fill="#120b24" />
+                  </g>
+                </g>
+
+                <g id="face-eating" class="ghost-face">
+                  <g class="ghost-eyes">
+                    <rect x="3" y="7" width="1" height="1" fill="#171226" />
+                    <rect x="4" y="6" width="1" height="1" fill="#171226" />
+                    <rect x="5" y="7" width="1" height="1" fill="#171226" />
+                    <rect x="10" y="7" width="1" height="1" fill="#171226" />
+                    <rect x="11" y="6" width="1" height="1" fill="#171226" />
+                    <rect x="12" y="7" width="1" height="1" fill="#171226" />
+                  </g>
+                  <g class="ghost-mouth">
+                    <rect x="3" y="8" width="1" height="1" fill="#f3a6b1" />
+                    <rect x="12" y="8" width="1" height="1" fill="#f3a6b1" />
+                    <rect x="6" y="9" width="3" height="2" fill="#171226" />
+                    <rect x="8" y="9" width="2" height="2" fill="#ff7b1c" />
+                    <rect x="8" y="8" width="1" height="1" fill="#4ade80" />
+                  </g>
+                </g>
+              </svg>
+
+              <div class="sleep-zzz" aria-hidden="true">
+                <span class="z-letter z-big">Z</span>
+                <span class="z-letter z-small">z</span>
+              </div>
+            </div>
+            <div class="ghost-shadow" aria-hidden="true"></div>
+          </div>
+
+          <p id="mood-line" class="mood-line">Ghostchi is content... for a ghost.</p>
+        </div>
+      </section>
+
+      <section class="meters" aria-label="Pet status meters">
+        <div class="meter" id="meter-hunger" data-meter="hunger">
+          <div class="meter-header">
+            <span class="meter-label" id="label-hunger">Hunger</span>
+            <span class="meter-value" id="value-hunger">100</span>
+          </div>
+          <div
+            class="meter-track"
+            role="progressbar"
+            aria-labelledby="label-hunger"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="100"
+            id="track-hunger"
+          >
+            <div class="meter-fill meter-fill-hunger" id="bar-hunger" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <div class="meter" id="meter-mood" data-meter="mood">
+          <div class="meter-header">
+            <span class="meter-label" id="label-mood">Mood</span>
+            <span class="meter-value" id="value-mood">100</span>
+          </div>
+          <div
+            class="meter-track"
+            role="progressbar"
+            aria-labelledby="label-mood"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="100"
+            id="track-mood"
+          >
+            <div class="meter-fill meter-fill-mood" id="bar-mood" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <div class="meter" id="meter-energy" data-meter="energy">
+          <div class="meter-header">
+            <span class="meter-label" id="label-energy">Energy</span>
+            <span class="meter-value" id="value-energy">100</span>
+          </div>
+          <div
+            class="meter-track"
+            role="progressbar"
+            aria-labelledby="label-energy"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="100"
+            id="track-energy"
+          >
+            <div class="meter-fill meter-fill-energy" id="bar-energy" style="width: 100%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="actions" aria-label="Pet actions">
+        <button
+          type="button"
+          id="btn-feed"
+          class="action-btn action-feed"
+          aria-label="Feed Ghostchi pumpkin candy"
+        >
+          <span class="btn-title">Feed</span>
+          <span class="btn-sub">Pumpkin candy</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-play"
+          class="action-btn action-play"
+          aria-label="Play with Ghostchi"
+        >
+          <span class="btn-title">Play</span>
+          <span class="btn-sub">Cheer up</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-sleep"
+          class="action-btn action-sleep"
+          aria-label="Put Ghostchi to sleep"
+          aria-pressed="false"
+        >
+          <span class="btn-title">Sleep</span>
+          <span class="btn-sub">Recharge</span>
+        </button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>No servers. No accounts. Ghostchi lives in your browser (localStorage) — and it never dies again. It haunts instead.</p>
+    </footer>
+  </div>
+
+  <div id="mood-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
